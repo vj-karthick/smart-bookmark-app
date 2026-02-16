@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Bookmark App
 
-## Getting Started
+## Tech Stack
+- Next.js (App Router)
+- Supabase (Auth, Database, Realtime)
+- Tailwind CSS
+- Vercel Deployment
 
-First, run the development server:
+## Features
+- Google OAuth Login
+- Private bookmarks (Row Level Security)
+- Real-time sync across tabs
+- Add and delete bookmarks
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Challenges Faced
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Google OAuth redirect_uri_mismatch  
+   Fixed by correctly registering Supabase callback URL in Google Cloud Console.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. Realtime not reflecting instantly  
+   Enabled replication and filtered realtime subscription by user_id.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Row Level Security blocking inserts  
+   Added correct RLS policies using auth.uid().
 
-## Learn More
+## Live URL
+https://smart-bookmark-app-mocha-rho.vercel.app/
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## GitHub Repo
+https://github.com/vj-karthick/smart-bookmark-app
