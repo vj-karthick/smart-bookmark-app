@@ -14,7 +14,7 @@
 
 ## Challenges Faced
 
-1. Google OAuth redirect_uri_mismatch  
+1. Google OAuth redirect_url_mismatch  
    Fixed by correctly registering Supabase callback URL in Google Cloud Console.
 
 2. Realtime not reflecting instantly  
